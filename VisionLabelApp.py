@@ -221,18 +221,20 @@ class VisionLabelApp:
         text_file_name = self.image_paths[self.current_image_index].replace("png","txt")
         if text_file_name in [(self.directory + '/' + i) for i in os.listdir(self.directory)]:
             with open(text_file_name, "r") as f:
-                line = f.readline().split(" ")
-            if len(line)!=5:
-                print("bounding box file error")
-                return 
-            coords = [(self.width*(float(line[1])-float(line[3])/2),
-                    self.height*(float(line[2])-float(line[4])/2)),
-                    (self.width*(float(line[1])+float(line[3])/2),
-                    self.height*(float(line[2])+float(line[4])/2))]
-            # self.image.rectangle(shape, outline ="red")
-            self.rect = self.canvas.create_rectangle(coords[0][0], coords[0][1], coords[1][0], coords[1][1], fill="", outline="red")
+                lines = f.readlines()
+            for templine in lines:
+                line = templine.split(" ")
+                if len(line)!=5:
+                    print("bounding box file error")
+                    return 
+                coords = [(self.width*(float(line[1])-float(line[3])/2),
+                        self.height*(float(line[2])-float(line[4])/2)),
+                        (self.width*(float(line[1])+float(line[3])/2),
+                        self.height*(float(line[2])+float(line[4])/2))]
+                # self.image.rectangle(shape, outline ="red")
+                self.rect = self.canvas.create_rectangle(coords[0][0], coords[0][1], coords[1][0], coords[1][1], fill="", outline="red")
 
-            self.shapes.append(self.rect)
+                self.shapes.append(self.rect)
         else:
             print("No Bounding Box File Found")
 
